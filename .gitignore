@@ -1,0 +1,13 @@
+.DS_Store
+
+# Local editor settings
+.vscode/
+
+# Build outputs
+build/
+LANChat
+LANChat.exe
+
+# Go test artifacts
+*.test
+coverage.out

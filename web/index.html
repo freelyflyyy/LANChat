@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如风的聊天室</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="join-view" class="join-view" aria-labelledby="join-title">
+        <form id="join-form" class="join-card">
+          <h1 id="join-title">如风的聊天室</h1>
+          <label for="nickname">输入昵称</label>
+          <div class="join-row">
+            <input
+              id="nickname"
+              name="nickname"
+              type="text"
+              autocomplete="nickname"
+              maxlength="20"
+              placeholder="例如：琪宝"
+              required
+            />
+            <button type="submit">进入聊天室</button>
+          </div>
+          <p id="join-error" class="form-note" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="chat-view" class="chat-view hidden" aria-label="聊天室">
+        <header class="chat-header">
+          <div>
+            <h1>如风的聊天室</h1>
+            <p id="connection-text">正在连接</p>
+          </div>
+          <div class="online-count"><span id="online-count">0</span> 在线</div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="message-form" class="message-form">
+          <input
+            id="camera-input"
+            class="file-input"
+            type="file"
+            accept="image/*"
+            capture="environment"
+          />
+          <input
+            id="image-input"
+            class="file-input"
+            type="file"
+            accept="image/*"
+          />
+          <input id="file-input" class="file-input" type="file" />
+          <input
+            id="message-input"
+            type="text"
+            autocomplete="off"
+            maxlength="1000"
+            placeholder="输入消息"
+            disabled
+          />
+          <button
+            id="composer-action"
+            class="composer-action plus"
+            type="submit"
+            aria-label="添加附件"
+            title="添加附件"
+            disabled
+          >
+            <img id="composer-plus-icon" src="/icons/plus.svg" alt="" />
+            <span id="composer-send-label" class="hidden">发送</span>
+          </button>
+          <p id="upload-status" class="upload-status" aria-live="polite"></p>
+        </form>
+
+        <div id="attachment-sheet" class="attachment-sheet" aria-hidden="true">
+          <div class="attachment-grid">
+            <button id="camera-option" class="attachment-option" type="button" disabled>
+              <span class="attachment-icon">
+                <img src="/icons/camera.svg" alt="" />
+              </span>
+              <span>拍照</span>
+            </button>
+            <button id="image-option" class="attachment-option" type="button" disabled>
+              <span class="attachment-icon">
+                <img src="/icons/image.svg" alt="" />
+              </span>
+              <span>图片</span>
+            </button>
+            <button id="file-option" class="attachment-option" type="button" disabled>
+              <span class="attachment-icon">
+                <img src="/icons/file.svg" alt="" />
+              </span>
+              <span>文件</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
